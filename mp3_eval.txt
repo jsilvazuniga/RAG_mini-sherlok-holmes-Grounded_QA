@@ -1,0 +1,52 @@
+## First execution, command: python mp3_grounded_qa.py eval
+
+  id                              type     hit   abstained  grounded  ok
+  --------------------------------------------------------------------------
+  q1_red_headed_league_assistant  answerable ✓     ✓          ✗         ✗
+  q2_speckled_band_weapon         answerable ✓     ✓          ✗         ✗
+  q3_scandal_bohemia_adler        answerable ✓     ✗          ✓         ✓
+  q4_engineers_thumb_press        answerable ✓     ✗          ✓         ✓
+  abstain_moriarty                abstain  ✗     ✓          ✗         ✓
+  abstain_out_of_domain           abstain  ✗     ✓          ✗         ✓
+  --------------------------------------------------------------------------
+
+  Retrieval hit rate    : 1.0   (4 answerable questions)
+  Grounded & cited rate : 0.5   (KPI: grounded response rate)
+  Abstention accuracy   : 1.0   (2 should-abstain questions)
+  Hallucination rate    : 0.0   (KPI: hallucination rate)
+
+  Question: is your hit rate sensible? Did both abstain-questions abstain (abstention accuracy
+1.0, hallucination rate 0.0)
+
+Answer: Yes. A hit rate of 1.0 is sensible here because all 4 answerable questions retrieved the expected source. Both abstain questions also abstained correctly, so the abstention accuracy is 1.0 and the hallucination rate is 0.0.
+
+## Author my questions
+======================
+
+ id                              type     hit   abstained  grounded  ok
+  --------------------------------------------------------------------------
+  q1_red_headed_league_assistant  answerable ✓     ✓          ✗         ✗
+  q2_speckled_band_weapon         answerable ✓     ✓          ✗         ✗
+  q3_scandal_bohemia_adler        answerable ✓     ✗          ✓         ✓
+  q4_engineers_thumb_press        answerable ✓     ✗          ✓         ✓
+  abstain_moriarty                abstain  ✗     ✓          ✗         ✓
+  abstain_out_of_domain           abstain  ✗     ✓          ✗         ✓
+  q5_red_headed_league_scheme     answerable ✓     ✓          ✗         ✗
+  q6_speckled_band_kill           answerable ✓     ✓          ✗         ✗
+  q7_was_julia_stoner             answerable ✓     ✗          ✓         ✓
+  q8_blue_carbuncle               answerable ✓     ✗          ✓         ✓
+  q9_engineers_thumb_injury       answerable ✓     ✗          ✓         ✓
+  q10_scandal_in_bohemia_disguise answerable ✓     ✗          ✓         ✓
+  q11_professor_moriarty          abstain  ✗     ✓          ✗         ✓
+  --------------------------------------------------------------------------
+
+  Retrieval hit rate    : 1.0   (10 answerable questions)
+  Grounded & cited rate : 0.6   (KPI: grounded response rate)
+  Abstention accuracy   : 1.0   (3 should-abstain questions)
+  Hallucination rate    : 0.0   (KPI: hallucination rate)
+
+
+Retrieval hit rate: 1.0 means all 10 answerable questions retrieved their expected source. This measures retrieval, not whether the assistant then gave a useful answer.
+Grounded & cited rate: 0.6 means 6 of the 10 answerable questions received a grounded answer with a valid citation. The other 4 were not answered properly, even though retrieval found the expected source.
+Abstention accuracy: 1.0 means all 3 questions marked as unanswerable correctly received an abstention.
+Hallucination rate: 0.0 means none of those 3 should-abstain questions received an unsupported answer.
